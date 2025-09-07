@@ -1,0 +1,351 @@
+/* ---------- Global Reset & Base ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+:root {
+  --font-heading: "Arimo", sans-serif;
+  --font-body: "Story Script", sans-serif;
+
+  --color-bg: #fafafa;
+  --color-primary: #fffef8;
+  --color-text: #222;
+  --color-muted: #555;
+  --color-accent: #10491d;
+  --color-card: #fff;
+  --color-border: #e5e7eb;
+
+  /* Sizing */
+  --radius: 12px;
+  --transition: 0.3s ease;
+}
+
+body {
+  background-color: var(--color-primary);
+  font-family: var(--font-body);
+  color: var(--color-text);
+  line-height: 1.6;
+  margin: 0 auto;
+}
+
+body::after {
+  background-image:
+    radial-gradient(circle, #90EE90 20%, transparent 21%);
+  background-size: 8px 8px;
+}
+
+/* ---------- Layout ---------- */
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+
+h2 {
+  font-size: clamp(2.5rem, 3vw, 4rem);
+  margin-bottom: 1rem;
+  color: var(--color-accent);
+  text-align: center;
+}
+
+h3 {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+p {
+  font-family: var(--font-body);
+  font-size: clamp(2rem, 3vw, 1.75rem);
+  color: var(--color-muted);
+  margin-bottom: 1.2rem;
+  max-width: 70ch;
+  text-align: center;
+  margin: 0 auto;
+  margin-bottom: 2rem;
+}
+
+#about {
+  min-height: 100svh;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+  padding-left: clamp(1rem, 5vw, 8rem);
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+h1 {
+  font-size: clamp(4rem, 10vw, 8rem);
+  margin-bottom: 0;
+  line-height: 1.1;
+}
+
+.profile-pic {
+  border-radius: 50%;
+  border: 2px solid rgb(0, 0, 0);
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+}
+
+.intro {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+[role=button],
+button {
+  text-decoration: none;
+  color: var(--color-accent);
+  font-weight: 600;
+  transition: color var(--transition);
+  background-color: var(--color-accent);
+  color: var(--color-bg);
+  border-radius: var(--radius);
+  padding: 0.75rem 1.5rem;
+  border: 2px solid transparent;
+  transition: all var(--transition);
+  box-shadow: 5px 5px 0 rgba(0, 0, 0);
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
+}
+
+.cta {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  border-color: var(--color-text);
+}
+
+[role=button]:hover,
+button:hover {
+  background-color: transparent;
+  color: var(--color-accent);
+  border: 2px solid var(--color-accent);
+  transform: scale(1.05);
+  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.2);
+}
+
+[role=button]:active,
+button:active {
+  transform: scale(0.95);
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.2);
+}
+
+[role=button]:focus,
+button:focus {
+  outline: 2px dashed rgb(0, 0, 0);
+  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.2);
+}
+
+a {
+  color: var(--color-accent);
+}
+
+a:hover {
+  color: var(--color-text);
+}
+
+nav {
+  display: flex;
+  gap: .5rem;
+}
+
+#experience {
+  background-color: var(--color-accent);
+  padding: 2rem 1rem;
+}
+
+#experience h2 {
+  color: var(--color-bg);
+}
+
+#working-experiences-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.timeline-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-primary);
+  border: 2px solid rgb(0, 0, 0);
+  margin: 0 1rem;
+  border-radius: var(--radius);
+  box-shadow: 8px 8px 0 rgba(0, 0, 0);
+  overflow: hidden;
+  max-width: 1000px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.timeline-text {
+  width: 100%;
+  display: flex;
+  padding: 1rem;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  align-items: center;
+}
+
+.timeline-text h3 {
+  font-size: clamp(1.5rem, 3vw, 1.8rem);
+}
+
+.timeline-text a {
+  font-size: clamp(1rem, 3vw, 1.3rem);
+}
+
+.timeline-text span {
+  font-size: clamp(0.875rem, 3vw, 1.25rem);
+  color: var(--color-muted);
+  margin-top: 0.5rem;
+}
+
+@media (min-width: 768px) {
+  .timeline-card {
+    flex-direction: row;
+  }
+
+  .timeline-card:nth-child(2n) {
+    flex-direction: row-reverse;
+  }
+}
+
+.timeline-detail {
+  display: flex;
+  flex-direction: column;
+}
+
+.timeline-img {
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+  display: block;
+  aspect-ratio: 1 / 1;
+  background-color: #fff;
+}
+
+@media screen and (min-width: 768px) {
+  .timeline-img {
+    width: 40%;
+  }
+
+  .timeline-card:nth-child(2n) .timeline-img {
+    border-left: 2px solid rgb(0, 0, 0);
+    border-right: none;
+  }
+
+  .timeline-card:nth-child(2n-1) .timeline-img {
+    border-right: 2px solid rgb(0, 0, 0);
+    border-left: none;
+  }
+}
+
+#focus {
+  background-color: var(--color-accent);
+  padding: 2rem 1rem;
+}
+
+#focus h2 {
+  color: var(--color-bg);
+}
+
+.focus-list-wrapper {
+  width: 100%;
+  max-width: 80%;
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .focus-list-wrapper {
+    max-width: 768px;
+  }
+}
+
+.focus-item {
+  border-radius: 0.5rem;
+  border: 2px solid rgb(0, 0, 0);
+  padding: 2rem;
+  box-shadow: 8px 8px 0 rgba(0, 0, 0, 1);
+  background-color: var(--color-primary);
+}
+
+ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  text-align: left;
+  margin: 0 auto;
+}
+
+li {
+  margin-bottom: 0.5rem;
+  color: var(--color-text);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+#projects {
+  padding: 2rem 1rem 4rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.project-list {
+  display: grid;
+  gap: 1rem;
+}
+
+@media screen and (min-width: 768px) {
+  .project-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.project-item {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  flex: 0 0 auto;
+  border-radius: var(--radius);
+  border: 2px solid rgb(0, 0, 0);
+  box-shadow: 8px 8px 0 rgba(0, 0, 0);
+  scroll-snap-align: start;
+  background-color: var(--color-primary);
+}
+
+.project-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+section {
+  padding: 4rem 1rem;
+}
+
+.greeting {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  color: var(--color-accent);
+  font-weight: 600;
+}
